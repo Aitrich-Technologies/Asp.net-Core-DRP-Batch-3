@@ -1,0 +1,102 @@
+<div class="modal-backdrop-custom" (click)="cancelled.emit()"></div>
+
+<div class="modal d-block" tabindex="-1" role="dialog" aria-modal="true" (click)="cancelled.emit()">
+  <div class="modal-dialog modal-dialog-centered modal-lg" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ isEditMode ? 'Update Consultant' : 'Add New Consultant' }}
+        </h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="cancelled.emit()"></button>
+      </div>
+
+      <form #consultantForm="ngForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <div class="modal-body">
+
+          @if (errorMessage) {
+            <div class="alert alert-danger py-2">{{ errorMessage }}</div>
+          }
+
+          <h6 class="section-title">Consultant Information</h6>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label" for="name">Consultant Name <span class="text-danger">*</span></label>
+              <input
+                id="name"
+                type="text"
+                class="form-control"
+                name="name"
+                #nameCtrl="ngModel"
+                [(ngModel)]="name"
+                required
+                minlength="2"
+                [class.is-invalid]="nameCtrl.invalid && (nameCtrl.touched || consultantForm.submitted)">
+              <div class="invalid-feedback">Name is required (min 2 characters).</div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="experience">Experience (years) <span class="text-danger">*</span></label>
+              <input
+                id="experience"
+                type="number"
+                class="form-control"
+                name="experience"
+                #expCtrl="ngModel"
+                [(ngModel)]="experience"
+                required
+                min="0"
+                max="60"
+                [class.is-invalid]="expCtrl.invalid && (expCtrl.touched || consultantForm.submitted)">
+              <div class="invalid-feedback">Enter experience between 0 and 60 years.</div>
+            </div>
+          </div>
+
+          <h6 class="section-title">Professional &amp; Contact Information</h6>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="specialization">Specialization <span class="text-danger">*</span></label>
+              <input
+                id="specialization"
+                type="text"
+                class="form-control"
+                name="specialization"
+                #specCtrl="ngModel"
+                [(ngModel)]="specialization"
+                required
+                [class.is-invalid]="specCtrl.invalid && (specCtrl.touched || consultantForm.submitted)">
+              <div class="invalid-feedback">Specialization is required.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="email">Email <span class="text-danger">*</span></label>
+              <input
+                id="email"
+                type="email"
+                class="form-control"
+                name="email"
+                #emailCtrl="ngModel"
+                [(ngModel)]="email"
+                required
+                email
+                [class.is-invalid]="emailCtrl.invalid && (emailCtrl.touched || consultantForm.submitted)">
+              <div class="invalid-feedback">Enter a valid email address.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="cancelled.emit()">Cancel</button>
+          <button type="submit" class="btn btn-primary" [disabled]="isLoading || consultantForm.invalid">
+            {{ isLoading ? 'Saving...' : (isEditMode ? 'Update Consultant' : 'Add Consultant') }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

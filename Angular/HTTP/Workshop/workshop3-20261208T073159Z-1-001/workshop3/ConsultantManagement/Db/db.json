@@ -1,0 +1,25 @@
+{
+  "consultants": [
+    {
+      "id": "3",
+      "name": "Rahul Menon",
+      "experience": 9,
+      "specialization": "Corporate Travel",
+      "email": "rahul.menon@gmail.com"
+    },
+    {
+      "name": "Priya Nair",
+      "experience": 2,
+      "specialization": "Honeymoon",
+      "email": "priya.nair@gmail.com",
+      "id": "4"
+    },
+    {
+      "name": "aaa",
+      "experience": 2,
+      "specialization": "Travel Planning",
+      "email": "karthik.aitrich@gmail.com",
+      "id": "8Vw-TiO"
+    }
+  ]
+}

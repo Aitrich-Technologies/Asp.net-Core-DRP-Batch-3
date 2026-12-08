@@ -1,0 +1,32 @@
+{
+  "destinations": [
+    {
+      "id": "1",
+      "name": "Dubai",
+      "country": "UAE",
+      "startingPrice": 45000,
+      "rating": 4.8
+    },
+    {
+      "id": "2",
+      "name": "Maldives",
+      "country": "Maldives",
+      "startingPrice": 65000,
+      "rating": 4.9
+    },
+    {
+      "id": "3",
+      "name": "Bali",
+      "country": "Indonesia",
+      "startingPrice": 55000,
+      "rating": 4.7
+    },
+    {
+      "id": "4",
+      "name": "Paris",
+      "country": "France",
+      "startingPrice": 80000,
+      "rating": 4.6
+    }
+  ]
+}

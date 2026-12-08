@@ -1,0 +1,24 @@
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1050;
+}
+
+.modal {
+  z-index: 1055;
+  background: transparent;
+}
+
+.modal-title {
+  font-weight: 600;
+  font-size: 22px;
+}
+
+.section-title {
+  color: #495057;
+  font-weight: 500;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #dee2e6;
+}
